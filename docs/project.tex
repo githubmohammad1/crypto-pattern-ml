@@ -1,0 +1,132 @@
+ !TEX program = xelatex
+% !TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% حزم دعم اللغة العربية
+\usepackage{polyglossia}
+\setmainlanguage{arabic}
+\setotherlanguage{english}
+
+% اختيار خط يدعم العربية (متوفر في Overleaf)
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+
+% حزم إضافية للتنسيق والصور
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+% تنسيق العناوين
+\titleformat{\section}{\Large\bfseries\color{blue!70!black}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!50!black}}{\thesubsection}{1em}{}
+
+\title{
+    \textbf{تمييز الأنماط في أسواق العملات الرقمية باستخدام التعلم الآلي} \\
+    \large بناء نظام تداول ذكي يعتمد على تحليل السلاسل الزمنية والمؤشرات الفنية ونماذج التنبؤ
+}
+\author{إعداد الطالب}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{المقدمة}
+شهدت السنوات الأخيرة انفجاراً هائلاً في الاهتمام بالعملات الرقمية، ليس فقط من قبل المستثمرين والمضاربين، بل أيضاً من قبل الباحثين في مجالات الذكاء الصنعي وتمييز الأنماط وتحليل السلاسل الزمنية. فأسواق العملات الرقمية—وعلى رأسها البيتكوين—تمثل بيئة مثالية لدراسة الأنماط الديناميكية المعقدة.
+
+في هذا المشروع، تم تبني فكرة بناء نظام تداول ذكي يعتمد على تقنيات التعلم الآلي لتحليل بيانات السوق، واستخراج الأنماط، وتوليد إشارات بيع وشراء. يركز البحث على:
+\begin{itemize}
+    \item كيفية تمثيل بيانات السوق كمتجهات خصائص (Feature Vectors).
+    \item كيفية استخراج الأنماط الزمنية والبصرية.
+    \item كيفية تدريب نموذج قادر على التمييز بين حالات السوق المختلفة.
+    \item كيفية تقييم النموذج بطريقة علمية خالية من الانحياز.
+\end{itemize}
+
+\section{تلخيص المشروع بشكل موسّع}
+
+\subsection{1. تعريف المشكلة (Problem Statement)}
+تتسم أسواق العملات الرقمية بتقلبات عالية، ضوضاء سعرية كبيرة، وعدم خطية العلاقات، مما يجعل النماذج التقليدية غير كافية، ويفتح الباب أمام نماذج التعلم الآلي.
+
+\subsection{2. جمع البيانات (Data Acquisition)}
+تم استخدام منصة Binance لجلب بيانات الشموع (OHLCV) لعملة BTC/USDT على إطار 15 دقيقة، وهي تمثل سلسلة زمنية غنية بالمعلومات.
+
+\subsection{3. معالجة البيانات واستخراج الخصائص (Feature Engineering)}
+\begin{itemize}
+    \item \textbf{المؤشرات الفنية:} مثل MA20, MA50, RSI, MACD وحجم التداول.
+    \item \textbf{الأنماط البصرية:} تحويل نماذج مثل (Doji, Engulfing) إلى قيم رقمية.
+    \item \textbf{الإشارة اليدوية:} دمج خبرة بشرية ضمنية كـ Feature إضافي.
+\end{itemize}
+
+\subsection{4. استراتيجية وضع الهدف (Labeling Strategy)}
+تم اعتماد أسلوب \textenglish{Fixed-Horizon Labeling} للإجابة على سؤال: "هل سيرتفع السعر بنسبة X\% خلال N شموع قادمة؟".
+
+\subsection{5. تجنب انحياز النظر إلى المستقبل (Look-ahead Bias)}
+تم استخدام \textenglish{TimeSeriesSplit} لضمان احترام التسلسل الزمني وتجنب استخدام بيانات مستقبلية في التدريب.
+
+\subsection{6. بناء النماذج (Modeling)}
+تم استخدام \textbf{Random Forest} كنموذج رئيسي ومقارنته مع نموذج قاعدي (\textenglish{Logistic Regression})، نظراً لقدرته على التعامل مع العلاقات غير الخطية ومقاومة الضوضاء.
+
+\section{نظرة على أهم الأسواق والعملات الرقمية}
+تم التركيز على عملات رئيسية مثل:
+\begin{itemize}
+    \item \textbf{Bitcoin (BTC):} معيار السوق.
+    \item \textbf{Ethereum (ETH):} نظام بيئي ضخم وأنماط مختلفة.
+    \item \textbf{Binance Coin (BNB):} استقرار نسبي.
+\end{itemize}
+
+\section{الرسوم البيانية والتحليل البصري}
+\begin{enumerate}
+    \item \textbf{مخطط السعر مع إشارات BUY/SELL:} يوضح نقاط الدخول والخروج.
+    \item \textbf{منحنى الأرباح (Equity Curve):} يمثل الأداء التراكمي.
+    \item \textbf{خريطة أهمية الميزات (Feature Importance):} توضح أكثر المؤشرات تأثيراً.
+    \item \textbf{مصفوفة الارتباك (Confusion Matrix):} لتحليل دقة التوقعات.
+\end{enumerate}
+
+% مثال لإضافة صورة (يجب رفع ملف الصورة إلى Overleaf أولاً)
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{signals.png}
+%     \caption{مخطط السعر مع إشارات البيع والشراء}
+% \end{figure}
+
+\section{آفاق المشروع المستقبلية (Future Work)}
+تتضمن التطويرات المستقبلية استخدام نماذج \textenglish{LSTM} و \textenglish{Transformers}، ودمج التعلم المعزز (\textenglish{Reinforcement Learning})، بالإضافة إلى تحليل معنويات الأخبار (\textenglish{Sentiment Analysis}).
+
+\section{الخاتمة}
+يحقق هذا المشروع توازناً بين الجانب الأكاديمي في تمييز الأنماط والجانب العملي في التداول الذكي، مما يؤسس لمنصة بحثية قوية قابلة للتطوير المستقبلي.
+
+\newpage
+\section{المخطط التدفقي للمشروع (Flowchart)}
+\begin{verbatim}
+    ┌──────────────────────────┐
+    │  1. تحميل البيانات       │
+    │  BTC/USDT 15m (Binance)  │
+    └──────────┬───────────────┘
+               ▼
+    ┌──────────────────────────┐
+    │  2. معالجة البيانات      │
+    │  - تنظيف البيانات        │
+    │  - حساب المؤشرات         │
+    └──────────┬───────────────┘
+               ▼
+    ┌──────────────────────────┐
+    │  3. هندسة الميزات        │
+    │  - RSI, MACD, MA         │
+    │  - Candle Patterns       │
+    └──────────┬───────────────┘
+               ▼
+    ┌──────────────────────────┐
+    │  4. وضع الأهداف (Label)  │
+    │  Fixed-Horizon Labeling  │
+    └──────────┬───────────────┘
+               ▼
+    ┌──────────────────────────┐
+    │  5. تدريب وتقييم         │
+    │  - TimeSeriesSplit       │
+    │  - Random Forest         │
+    └──────────────────────────┘
+\end{verbatim}
+
+\end{document}

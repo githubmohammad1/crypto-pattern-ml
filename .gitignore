@@ -1,0 +1,17 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Large binaries / model outputs (أزل المربع إذا كنت لا تريد رفع النماذج الضخمة)
+# models/*.pkl
+# data/raw/*.csv
